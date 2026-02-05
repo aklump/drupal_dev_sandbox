@@ -47,7 +47,6 @@ class Sandbox implements EventSubscriberInterface {
     }
 
     $this->comments = [];
-
     $this->comments[] = "<!-- DEV SANDBOX DEBUG -->";
 
     // Handle ?theme={theme_name}
@@ -55,13 +54,30 @@ class Sandbox implements EventSubscriberInterface {
     if ($theme_name) {
       $this->trySetTheme($theme_name);
     }
+    else {
+      $theme_name = \Drupal::theme()->getActiveTheme()->getName();
+    }
+    $this->comments[] = "<!-- THEME '$theme_name' -->";
 
     $sandbox_filepath = $this->getSandboxPath();
     $this->comments[] = "<!-- BEGIN OUTPUT from '$sandbox_filepath' -->";
-    echo implode(PHP_EOL, $this->comments) . PHP_EOL;
 
-    $this->tryRequireSandbox($sandbox_filepath);
-    exit;
+    ob_start();
+    $result = $this->tryRequireSandbox($sandbox_filepath);
+    $sandbox_output = ob_get_clean();
+
+    // "Require returned nothing" usually means it returned int(1).
+    if ($result === 1 || $result === NULL) {
+      echo implode(PHP_EOL, $this->comments) . PHP_EOL;
+      echo $sandbox_output;
+      exit;
+    }
+
+    // If the sandbox returned a controller/result, don't emit buffered output.
+    $event->stopPropagation();
+    $event->setController(fn() => $result);
+
+    return $result;
   }
 
   private function isSandboxEnabled(): bool {
@@ -92,7 +108,7 @@ class Sandbox implements EventSubscriberInterface {
    *
    * @throws \InvalidArgumentException If the file does not exist.
    */
-  private function tryRequireSandbox(string $filepath): void {
+  private function tryRequireSandbox(string $filepath) {
     // https://drupal.stackexchange.com/questions/295114/why-does-include-call-publicstreamstream-set-option#comment372274_295116
     /** @var \Drupal\Core\File\FileSystemInterface $filesystem */
     $filesystem = Drupal::service('file_system');
@@ -101,7 +117,7 @@ class Sandbox implements EventSubscriberInterface {
       throw new \InvalidArgumentException(sprintf('dev_sandbox.include is defined as %s; that path does not exist.', $filepath));
     }
 
-    require $realpath;
+    return require $realpath;
   }
 
 }

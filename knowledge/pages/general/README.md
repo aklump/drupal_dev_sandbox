@@ -44,3 +44,10 @@ The controller file should be located at _web/../dev_sandbox.inc_.
       My Project
       ```
 1. To set the active theme, you should also add `theme={theme_name}` in the URL.
+
+### Return Value
+
+If `dev_sandbox.inc` returns nothing the execution stops.
+
+If a render array is returned, it will be rendered as main content using the active theme.
+
