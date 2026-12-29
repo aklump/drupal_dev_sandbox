@@ -29,6 +29,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   compatibility.
 - Updated the missing sandbox-file exception message to describe the actual file path.
 
+### Security
+
+- Restricted `?sb=1` execution to users with the `access developer sandbox` permission. Grant it to developer roles; the user with uid 1 already has it.
+
 ## [0.0.11] - 2026-07-21
 
 ### Changed
