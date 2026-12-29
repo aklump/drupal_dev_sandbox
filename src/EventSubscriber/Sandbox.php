@@ -12,6 +12,8 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class Sandbox implements EventSubscriberInterface {
 
+  private const ACCESS_PERMISSION = 'access developer sandbox';
+
   /**
    * @var \Symfony\Component\HttpFoundation\Request
    */
@@ -42,7 +44,8 @@ class Sandbox implements EventSubscriberInterface {
    */
   public function handleSandbox(ControllerEvent $event) {
     $this->request = $event->getRequest();
-    if (!$this->isSandboxEnabled()) {
+    if (!$this->isSandboxEnabled()
+      || !Drupal::currentUser()->hasPermission(self::ACCESS_PERMISSION)) {
       return;
     }
 
