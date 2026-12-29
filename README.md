@@ -38,7 +38,7 @@ Because this is an unpublished, custom Drupal module, the way you install and de
 ### A. Install Standalone
 * Require _dev_sandbox_ at the **root-level**.
     ```
-    composer require --dev aklump_drupal/dev_sandbox:^0.0
+    composer require --dev aklump_drupal/dev_sandbox:">=0.0.11 <0.1"
     ```
 ---
 ### B. Depend on This Module
@@ -54,7 +54,7 @@ Because this is an unpublished, custom Drupal module, the way you install and de
     ```
 * From the depending module (or theme) directory run:
     ```
-    composer require --dev aklump_drupal/dev_sandbox:^0.0 --no-update
+    composer require --dev aklump_drupal/dev_sandbox:">=0.0.11 <0.1" --no-update
     ```
 
 * Add the following to _my_module.info.yml_ in the `dependencies` array:
@@ -89,6 +89,7 @@ Because this is an unpublished, custom Drupal module, the way you install and de
 
       ```text
       <!-- DEV SANDBOX DEBUG -->
+      <!-- THEME 'my_theme' -->
       <!-- BEGIN OUTPUT from '/app/dev_sandbox.inc' -->
       My Project
       ```
