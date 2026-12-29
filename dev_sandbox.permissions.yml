@@ -1,0 +1,4 @@
+access developer sandbox:
+  title: 'Access developer sandbox'
+  description: 'Run the developer sandbox file with ?sb=1 on any URL.'
+  restrict access: true

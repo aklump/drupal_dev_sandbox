@@ -38,7 +38,7 @@ Because this is an unpublished, custom Drupal module, the way you install and de
 ### A. Install Standalone
 * Require _dev_sandbox_ at the **root-level**.
     ```
-    composer require --dev aklump_drupal/dev_sandbox:^0.0
+    composer require --dev aklump_drupal/dev_sandbox:">=0.0.11 <0.1"
     ```
 ---
 ### B. Depend on This Module
@@ -54,7 +54,7 @@ Because this is an unpublished, custom Drupal module, the way you install and de
     ```
 * From the depending module (or theme) directory run:
     ```
-    composer require --dev aklump_drupal/dev_sandbox:^0.0 --no-update
+    composer require --dev aklump_drupal/dev_sandbox:">=0.0.11 <0.1" --no-update
     ```
 
 * Add the following to _my_module.info.yml_ in the `dependencies` array:
@@ -76,6 +76,7 @@ Because this is an unpublished, custom Drupal module, the way you install and de
 1. Create controller, e.g. `touch dev_sandbox.inc` in the directory above web root.
 2. Add _dev\_sandbox.inc_ to _.gitignore_ as well.
 3. @see `\Drupal\dev_sandbox\EventSubscriber\Sandbox::getSandboxPath` for more info.
+4. Grant the *Access developer sandbox* permission to developer roles. The user with uid 1 already has this permission.
 
 ## Usage
 
@@ -89,6 +90,7 @@ Because this is an unpublished, custom Drupal module, the way you install and de
 
       ```text
       <!-- DEV SANDBOX DEBUG -->
+      <!-- THEME 'my_theme' -->
       <!-- BEGIN OUTPUT from '/app/dev_sandbox.inc' -->
       My Project
       ```
