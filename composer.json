@@ -2,7 +2,10 @@
   "name": "aklump_drupal/dev_sandbox",
   "description": "?sb=1 to any URL to reroute to sandbox.inc",
   "type": "drupal-custom-module",
-  "license": "GPL-2.0+",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=7.4"
+  },
   "homepage": "https://drupal.org/project/dev_sandbox",
   "authors": [
     {

@@ -22,7 +22,7 @@ class Sandbox implements EventSubscriberInterface {
   /**
    * {@inheritdoc}
    */
-  public static function getSubscribedEvents() {
+  public static function getSubscribedEvents(): array {
     $events = [];
 
     // Best practice; use class_exists().
@@ -81,11 +81,38 @@ class Sandbox implements EventSubscriberInterface {
   }
 
   private function isSandboxEnabled(): bool {
-    return (bool) $this->request->get('sb');
+    return (bool) $this->getRequestParam('sb');
   }
 
   private function getSandboxTheme(): string {
-    return (string) $this->request->get('theme');
+    return (string) $this->getRequestParam('theme');
+  }
+
+  /**
+   * Reads a parameter the way the removed Request::get() used to.
+   *
+   * Request::get() was deprecated in Symfony 7.4 and removed in Symfony 8;
+   * this replicates its precedence (route attributes, then query string,
+   * then request body) using the still-supported ParameterBag properties.
+   *
+   * @param string $key
+   *   The parameter name to look up.
+   *
+   * @return mixed
+   *   The parameter value, or NULL if not present in any bag.
+   */
+  private function getRequestParam(string $key) {
+    if ($this->request->attributes->has($key)) {
+      return $this->request->attributes->get($key);
+    }
+    if ($this->request->query->has($key)) {
+      return $this->request->query->all()[$key];
+    }
+    if ($this->request->request->has($key)) {
+      return $this->request->request->all()[$key];
+    }
+
+    return NULL;
   }
 
   private function trySetTheme(string $theme_name): void {
@@ -114,7 +141,7 @@ class Sandbox implements EventSubscriberInterface {
     $filesystem = Drupal::service('file_system');
     $realpath = $filesystem->realpath($filepath);
     if (!$realpath || !file_exists($realpath)) {
-      throw new \InvalidArgumentException(sprintf('dev_sandbox.include is defined as %s; that path does not exist.', $filepath));
+      throw new \InvalidArgumentException(sprintf('Sandbox file %s does not exist.', $filepath));
     }
 
     return require $realpath;

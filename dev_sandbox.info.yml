@@ -2,5 +2,5 @@ name: Developer's Coding Sandbox
 description: '?sb=1 to any URL to reroute to sandbox.inc.'
 package: 'Development'
 type: module
-core_version_requirement: '^8 || ^9 || ^10 || ^11'
+core_version_requirement: '^9 || ^10 || ^11 || ^12'
 version: '0.0.11'

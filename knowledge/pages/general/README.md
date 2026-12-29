@@ -40,6 +40,7 @@ The controller file should be located at _web/../dev_sandbox.inc_.
 
       ```text
       <!-- DEV SANDBOX DEBUG -->
+      <!-- THEME 'my_theme' -->
       <!-- BEGIN OUTPUT from '/app/dev_sandbox.inc' -->
       My Project
       ```
